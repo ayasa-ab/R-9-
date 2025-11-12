@@ -1,0 +1,132 @@
+---
+title: "期中考试"
+author: "叶芯彤"
+date: "2025-11-05"
+output: html_document
+---
+请在每道题目下的灰色代码块区域作答，代码写好后点击灰色代码块右上角的"Run Current Chunk"按钮，将代码运行的结果显示在文档里。
+
+---
+
+### 1. 创建向量
+
+题目要求：
+
+创建以下四个向量，*变量名请统一按照要求命名*：
+
+（1）ID，此变量为学生学号，内容为1 - 20，即20名学生
+
+（2）sex，前9个学生为男生用字符m表示，后11人为女生用字符f表示
+
+（3）major，前14人为教育学专业用edu表示，剩余则都为心理学专业用psy表示
+
+（4）extro，外向性，用正态分布的随机数命令rnorm()生成20个标准分数以表示20名被试的外向性得分
+
+（5）将上述4个变量分别打印出来
+
+```{r item 1}
+# 第一题作答区域
+ID <- 1:20
+sex <- c('m','m','m','m','m','m','m','m','m',
+         'f','f','f','f','f','f','f','f','f','f','f')
+major <- c('edu','edu','edu','edu','edu','edu','edu','edu','edu','edu','edu','edu','edu','edu', 
+           'psy','psy','psy','psy','psy','psy')
+extro <- rnorm(20)
+print(ID)
+print(sex)
+print(major)
+print(extro)
+
+
+
+
+```
+
+---
+
+### 2. 创建数据框
+
+题目要求：
+
+（1）将第一题生成的4个向量合并为一个数据框，命名为students
+
+（2）将students数据框里的类别型变量转换为因子(factor)
+
+（3）分别打印students数据框和类别型变量
+
+```{r item 2}
+# 第二题作答区域
+
+students <- data.frame(ID, sex, major, extro)
+students$sex
+students$sex <- as.factor(students$sex)
+students$major
+students$major <- as.factor(students$major)
+print(students)
+print(students$sex)
+print(students$major)
+
+
+
+```
+
+---
+
+### 3. 编写判断奇偶的函数
+
+题目要求：
+
+（1）编写一个函数check_even()，它可以检查某个数值型向量的元素是奇数还是偶数
+
+（2）例如，将c(6, 8, 1, 3, 9)喂给check_even()函数，它将返回c("偶数", "偶数", "奇数", "奇数", "奇数")
+
+（3）定义好函数以后，进行调用并打印结果
+
+```{r item 3}
+# 第三题作答区域
+check_even <- function(number){
+  result <- c()
+  result <- ifelse(number %% 2 == 0, "偶数", "奇数")
+  
+  return(result)
+}
+test_numbers <- c(6, 8, 1, 3, 9)
+result <- check_even(test_numbers)
+print(result)
+
+
+
+
+
+
+```
+
+---
+
+### 4. 编写计算方差的函数
+
+题目要求：
+
+（1）编写一个函数cal_var()，它可以接收一个数值型向量（数值型向量，这里指由数字组成的向量），并返回该数组的方差
+
+（2）例如，将c(6, 8, 1, 3, 9)喂给cal_var()函数，它将返回9.04
+
+（3）定义好函数以后，进行调用并打印结果
+
+
+```{r item 4}
+# 第四题作答区域
+cal_var <- function(x){
+  meanx <- mean(x)
+  nx <- length(x)
+  sum_square <- sum((x - meanx) ^ 2)
+  var <- round((sum_square / nx), 2)
+  return(var)
+}
+test_vector <- c(6, 8, 1, 3, 9)
+result <- cal_var(test_vector)
+print(result)
+
+
+```
+
